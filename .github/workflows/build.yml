@@ -27,7 +27,27 @@ jobs:
 
       - name: Extract project
         run: unzip intizom_app_android_project.zip
+      - name: Fix JVM target
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android_app/app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace(
+              '    defaultConfig {',
+              '''    compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
 
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+
+              defaultConfig {'''
+          )
+          p.write_text(s)
+          PY
       - name: Build APK
         run: gradle -p android_app assembleDebug
 

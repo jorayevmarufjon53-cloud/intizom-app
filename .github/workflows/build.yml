@@ -55,3 +55,11 @@ jobs:
         with:
           name: Intizom-APK
           path: android_app/app/build/outputs/apk/debug/app-debug.apk
+          
+      - name: Inspect Android icon resources
+        run: |
+          echo "=== Manifest ==="
+          find android_app -name AndroidManifest.xml -print
+          grep -R -nE 'android:icon|roundIcon' android_app --include='AndroidManifest.xml' || true
+          echo "=== Icon resource files ==="
+          find android_app/app/src/main/res -maxdepth 2 -type f | sort

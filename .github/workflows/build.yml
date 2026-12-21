@@ -63,3 +63,9 @@ jobs:
           grep -R -nE 'android:icon|roundIcon' android_app --include='AndroidManifest.xml' || true
           echo "=== Icon resource files ==="
           find android_app/app/src/main/res -maxdepth 2 -type f | sort
+      - name: Show Android configuration
+        run: |
+          echo "=== AndroidManifest.xml ==="
+          cat android_app/app/src/main/AndroidManifest.xml
+          echo "=== Gradle configuration ==="
+          cat android_app/app/build.gradle.kts

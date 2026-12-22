@@ -27,6 +27,22 @@ jobs:
 
       - name: Extract project
         run: unzip intizom_app_android_project.zip
+      - name: Install app icon
+        run: |
+          mkdir -p android_app/app/src/main/res
+          unzip -o intizom_icon_resources.zip -d android_app/app/src/main
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android_app/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          if 'android:icon="@mipmap/ic_launcher"' not in s:
+              s = s.replace(
+                  "<application",
+                  '<application\n        android:icon="@mipmap/ic_launcher"',
+                  1
+              )
+          p.write_text(s)
+          PY
       - name: Fix JVM target
         run: |
           python3 - <<'PY'
